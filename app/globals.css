@@ -1,0 +1,95 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+/* grand-the-auto theme */
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: var(--font-geist-sans), 'Geist Fallback';
+  --font-mono: var(--font-geist-mono), 'Geist Mono Fallback';
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-graphite: var(--graphite);
+  --color-surface: var(--surface);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-primary: var(--accent);
+  --color-primary-foreground: var(--accent-foreground);
+
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 4px;
+}
+
+:root {
+  color-scheme: dark;
+  --background: #050505;
+  --foreground: #ffffff;
+  --graphite: #0b0b0b;
+  --surface: #111111;
+  --muted-foreground: rgba(255, 255, 255, 0.68);
+  --accent: #7cff4d;
+  --accent-hover: #93ff6b;
+  --accent-secondary: #1db954;
+  --accent-foreground: #050505;
+  --glow: rgba(124, 255, 77, 0.32);
+  --border: rgba(255, 255, 255, 0.12);
+  --card: #0b0b0b;
+  --card-foreground: #ffffff;
+  --input: rgba(255, 255, 255, 0.06);
+  --ring: #7cff4d;
+  --radius: 2px;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .nav-underline {
+    position: relative;
+  }
+  .nav-underline::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    height: 1px;
+    width: 0;
+    background-color: var(--accent);
+    transition: width 0.3s ease;
+  }
+  .nav-underline:hover::after {
+    width: 100%;
+  }
+  .glow-accent {
+    box-shadow: 0 0 24px var(--glow);
+  }
+  .glow-accent:hover {
+    box-shadow: 0 0 36px var(--glow);
+  }
+  .text-glow {
+    text-shadow: 0 0 24px var(--glow);
+  }
+}
